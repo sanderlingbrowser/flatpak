@@ -12,6 +12,9 @@ permissions:
 env:
   ADDRESS: https://flatpak.sanderlingbrowser.com
 
+# One after the other, so that a later run sees what the one before has published.
+concurrency: publish
+
 jobs:
   look:
     runs-on: ubuntu-24.04
@@ -36,7 +39,6 @@ jobs:
     if: needs.look.outputs.is_new == 'true' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
-    concurrency: publish
     # It holds the key. Its settings let only the branch main use it, and only after a person agreed.
     environment: github-pages
     permissions:
